@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#7ff" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#071427" />
+  <g fill="none" stroke="#00334d" stroke-opacity="0.35">
+    <!-- grid lines -->
+    <pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#00334d" stroke-width="0.6" />
+    </pattern>
+    <rect width="100%" height="100%" fill="url(#p)" />
+  </g>
+  <g transform="translate(180,120)">
+    <rect x="0" y="0" width="840" height="560" rx="14" fill="url(#g)" stroke="#00f0ff" stroke-opacity="0.08"/>
+    <g transform="translate(40,40)" fill="#001f2a" opacity="0.9">
+      <rect x="0" y="0" width="480" height="140" rx="8" />
+      <rect x="0" y="180" width="640" height="12" rx="6" />
+      <rect x="0" y="240" width="520" height="12" rx="6" />
+      <rect x="0" y="300" width="260" height="12" rx="6" />
+    </g>
+  </g>
+  <g transform="translate(60,620)" fill="#00f0ff" opacity="0.06">
+    <circle cx="80" cy="0" r="48" />
+    <circle cx="180" cy="-10" r="34" />
+  </g>
+</svg>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Posaram Dewasi — Cybersecurity & Full Stack Developer</title>
+    <meta name="description" content="Cybersecurity student specializing in pentesting, secure development, SIEM, and real-world vulnerability assessment." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- GRID BACKGROUND -->
+    <div class="grid" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div id="scrollProgress" aria-hidden="true"></div>
+        <div class="container nav-wrap">
+            <a class="brand" href="#">Posaram.dev</a>
+            <button id="menuBtn" class="menu-btn">☰</button>
+            <nav id="mainNav" class="nav">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#internship">Internship</a>
+                <a href="#contact">Contact</a>
+                <button id="themeToggle" class="theme-toggle">🌗</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content container">
+            <div class="hero-left">
+                <h1>
+                    <span class="highlight">Posaram Dewasi</span>
+                    <br>
+                    <span id="dynamicRole" class="dynamic-role">Cybersecurity & Full Stack Developer</span>
+                </h1>
+                <p class="lead">
+                    B.Tech CSE student specializing in web security, vulnerability assessment, secure backend development & real-time systems.
+                </p>
+                <p class="cta-row">
+                    <a class="btn primary" href="#projects">View Projects</a>
+                    <a class="btn ghost" href="#contact">Hire Me</a>
+                </p>
+            </div>
+
+            <!-- Hero image placeholder -->
+            <div class="hero-media">
+                <div class="photo-wrap">
+                    <img
+                        src="assets/photo.png"
+                        srcset="assets/photo.png 480w, assets/photo.png 800w"
+                        sizes="(max-width:600px) 180px, 240px"
+                        width="480" height="480"
+                        loading="lazy" decoding="async"
+                        alt="Posaram Dewasi — profile photo"
+                        class="profile-photo hero-illustration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="glass-section container">
+        <h2>About Me</h2>
+        <p>
+            Motivated & detail-oriented <strong>B.Tech CSE </strong> student with hands-on experience in 
+            <strong>cybersecurity testing, secure development, network analysis,</strong> and 
+            <strong>bug reporting workflows</strong>. Skilled in analyzing web apps with tools like Burp Suite, OWASP ZAP,
+            and Postman while applying secure coding principles in real environments.
+        </p>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="container">
+        <h2>Technical Skills</h2>
+        <div class="cards skills-grid">
+
+            <article class="card">
+                <h3>Security & Pentesting</h3>
+                <p>Burp Suite, OWASP ZAP, Nmap, JWT Testing, API Pentesting, Snyk.</p>
+                <div class="skill-bar" data-progress="88" aria-hidden="true"><div class="skill-fill"></div><span class="skill-label">88%</span></div>
+            </article>
+
+            <article class="card">
+                <h3>Defense & SOC</h3>
+                <p>Splunk (SPL), Syslog, Windows Event Logs, Packet Analysis, Wireshark.</p>
+                <div class="skill-bar" data-progress="78" aria-hidden="true"><div class="skill-fill"></div><span class="skill-label">78%</span></div>
+            </article>
+
+            <article class="card">
+                <h3>Languages & Dev</h3>
+                <p>Java, Python, C, Node.js, React, Secure Web Apps.</p>
+                <div class="skill-bar" data-progress="82" aria-hidden="true"><div class="skill-fill"></div><span class="skill-label">82%</span></div>
+            </article>
+
+            <article class="card">
+                <h3>Systems & Networking</h3>
+                <p>Linux (Kali), VPN, Firewalls, Protocol Analysis, OWASP Top 10.</p>
+                <div class="skill-bar" data-progress="86" aria-hidden="true"><div class="skill-fill"></div><span class="skill-label">86%</span></div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- INTERNSHIP -->
+    <section id="internship" class="glass-section container">
+        <h2>Internship</h2>
+
+        <div class="cards">
+            <article class="card">
+                <h3>Cybersecurity Intern — Jayadhi Limited (Jun–Jul 2025)</h3>
+                <ul>
+                    <li>Performed full-stack vulnerability assessment on SmartGlass project.</li>
+                    <li>Used OWASP ZAP, Burp Suite for final production scans.</li>
+                    <li>Verified JWT handling, MongoDB URI protection & Firebase auth.</li>
+                    <li>Created weekly audit reports and contributed fixes on GitHub.</li>
+                </ul>
+                <a href="https://github.com/Posaramdewasi/SmartGlass-Cybersecurity-intern-all-task" class="btn primary">Internship Repo</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="container">
+        <h2>Projects</h2>
+        <div class="cards projects-grid">
+
+            <article class="project card">
+                <h3>
+                    <svg class="proj-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2" fill="#00f0ff"></circle><rect x="10" y="6" width="10" height="12" rx="2" fill="#7ff" opacity="0.9"></rect></svg>
+                    CyberLens — Secure Messaging Platform
+                </h3>
+                <p>Real-time E2E encrypted communication with secure file handling.</p>
+                <p><strong>Stack:</strong> Node.js, React, JWT, Snyk</p>
+            </article>
+
+            <article class="project card">
+                <h3>
+                    <svg class="proj-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h6M15 6h6M8 18h8" stroke="#00f0ff" stroke-width="1.4" stroke-linecap="round" fill="none"></path></svg>
+                    Vicinity — Ahmedabad Risk Index Dashboard
+                </h3>
+                <p>Real-time environmental + safety data with map visualization.</p>
+                <p><strong>Stack:</strong> React, MongoDB, Leaflet.js, APIs</p>
+            </article>
+
+            <article class="project card">
+                <h3>
+                    <svg class="proj-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="#7ff" stroke-width="1.4" stroke-linecap="round" fill="none"></path></svg>
+                    Encrypted Chat App
+                </h3>
+                <p>Private & group chats with real-time socket encryption.</p>
+                <p><strong>Stack:</strong> Socket.io, Node.js, React</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="glass-section container">
+        <h2>Contact</h2>
+        <form class="contact-form">
+            <label><span>Name</span><input type="text"></label>
+            <label><span>Email</span><input type="email"></label>
+            <label><span>Message</span><textarea rows="4"></textarea></label>
+            <button class="btn primary" type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer class="site-footer">
+        <small>© 2025 Posaram Dewasi — Cybersecurity Portfolio</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

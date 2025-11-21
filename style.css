@@ -1,0 +1,188 @@
+
+:root{
+    --bg:#081226;
+    --accent:#00f0ff;
+    --muted:rgba(255,255,255,0.75);
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(0,240,255,0.12);
+    --radius:14px;
+    --maxw:1100px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Orbitron:wght@400;700&display=swap');
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background:var(--bg);
+    color:var(--muted);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+}
+
+.container{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+/* Grid background */
+#grid{ }
+.grid{
+    position:fixed;inset:0;z-index:-3;
+    background-image:linear-gradient( rgba(0,240,255,0.06) 1px, transparent 1px),
+                                        linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+    background-size:48px 48px,48px 48px;
+    animation: drift 20s linear infinite;
+}
+/* Matrix canvas overlays the grid for cybersecurity feel */
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:0.18}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.22}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(48px)}}
+
+/* Topbar */
+.topbar{backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+.nav-wrap{display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;color:var(--accent);text-decoration:none;font-family:Orbitron,Inter}
+.brand .glitch{position:relative;display:inline-block}
+.brand .glitch::before,.brand .glitch::after{content:attr(data-text);position:absolute;left:0;top:0}
+.brand .glitch::before{color:#7ff;clip-path:inset(0 0 50% 0);transform:translate(2px,-1px);opacity:0.8}
+.brand .glitch::after{color:#00c6ff;clip-path:inset(50% 0 0 0);transform:translate(-1px,1px);opacity:0.6}
+.brand .glitch{animation:glitchAnim 3s infinite linear}
+@keyframes glitchAnim{0%{transform:none}20%{transform:skewX(-2deg)}40%{transform:translateX(1px)}60%{transform:skewY(1deg)}80%{transform:translateY(-1px)}100%{transform:none}}
+.nav{margin-left:auto;display:flex;gap:12px;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+.nav a:hover{background:var(--glass)}
+.nav a{position:relative;overflow:visible}
+.nav a::after{content:'';position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:linear-gradient(90deg,var(--accent),#7ff);opacity:0;transform:scaleX(0);transform-origin:left center;transition:transform .28s ease,opacity .28s}
+.nav a:hover::after{opacity:1;transform:scaleX(1)}
+
+/* Skill progress bars */
+.skill-bar{position:relative;background:rgba(255,255,255,0.03);height:14px;border-radius:10px;margin-top:12px;overflow:hidden}
+.skill-fill{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7ff);transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+.skill-label{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12px;color:rgba(2,6,12,0.95);font-weight:700}
+
+/* Project icon animation */
+.proj-icon{margin-right:8px;vertical-align:middle;opacity:0.95;transform-origin:center;transition:transform .32s ease, opacity .32s}
+.project.card:hover .proj-icon{transform:translateY(-4px) rotate(-6deg);opacity:1}
+
+/* Button ripple */
+.btn{position:relative;overflow:hidden}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.18);transform:scale(0);animation:ripple 600ms ease-out;pointer-events:none}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+
+/* Scroll progress bar */
+#scrollProgress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),#7ff);width:0%;z-index:9999;transition:width 120ms linear}
+.menu-btn{display:none}
+.theme-toggle{background:transparent;border:none;color:var(--muted);cursor:pointer}
+
+/* Hero */
+.hero{padding:64px 0}
+.hero{position:relative;overflow:visible}
+.hero-content{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+.hero h1{font-family:Orbitron,Inter;margin:0;font-size:2.1rem;color:var(--accent)}
+.lead{color:rgba(255,255,255,0.8)}
+.hero-illustration{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--glass-border);background:linear-gradient(135deg, rgba(0,240,255,0.02), transparent)}
+.hero-illustration{transform:translateZ(0);transition:transform 450ms cubic-bezier(.2,.9,.2,1)}
+.hero-illustration.floating{animation:floaty 6s ease-in-out infinite}
+
+@keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+/* animated gradient overlay for subtle motion */
+.hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg, rgba(0,240,255,0.02), transparent 30%, rgba(127,255,255,0.02));mix-blend-mode:screen;opacity:0.9;transform-origin:center;animation:slowRotate 18s linear infinite}
+@keyframes slowRotate{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(2deg) scale(1.02)}100%{transform:rotate(0deg) scale(1)}}
+.cta-row{margin-top:18px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#7ff);color:#002;box-shadow:0 6px 18px rgba(0,240,255,0.06)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+/* Glass sections and cards */
+.glass-section{margin:32px auto;padding:28px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--glass-border)}
+.cards{display:flex;flex-wrap:wrap;gap:18px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);width:260px}
+.card .badges{margin-top:10px;display:flex;gap:8px}
+.badge{background:rgba(0,240,255,0.06);color:var(--accent);padding:6px 8px;border-radius:8px;font-weight:600;font-size:12px;border:1px solid rgba(0,240,255,0.08);box-shadow:0 6px 18px rgba(0,240,255,0.03);transition:transform .28s ease,box-shadow .28s}
+.badge.pulse{transform:translateY(-6px) scale(1.04);box-shadow:0 28px 60px rgba(0,240,255,0.06)}
+.project-media{width:100%;border-radius:8px;margin-top:10px;border:1px solid rgba(255,255,255,0.03)}
+
+/* Profile photo styling */
+.photo-wrap{width:240px;height:240px;border-radius:50%;overflow:hidden;margin:0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 18px 50px rgba(0,0,0,0.6);position:relative}
+.photo-wrap::after{content:'';position:absolute;inset:-4px;border-radius:50%;background:linear-gradient(90deg, rgba(0,240,255,0.06), rgba(127,255,255,0.02));filter:blur(6px);opacity:0.9;transition:transform .6s}
+.photo-wrap:hover::after{transform:scale(1.03)}
+.profile-photo{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;transition:transform .45s cubic-bezier(.2,.9,.2,1), box-shadow .3s}
+.photo-wrap:hover .profile-photo{transform:translateY(-6px) scale(1.02);box-shadow:0 30px 70px rgba(0,240,255,0.06)}
+
+/* small screen adjustments for photo */
+@media(max-width:900px){
+    .photo-wrap{width:180px;height:180px}
+}
+.card{transition:transform 300ms cubic-bezier(.2,.9,.2,1), box-shadow 250ms}
+.card.tilt{will-change:transform}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,0.45)}
+.card img{width:100%;border-radius:8px;margin-bottom:10px}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.media-thumb{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:6px;border-radius:10px;cursor:pointer}
+.media-thumb img{width:100%;display:block;border-radius:8px}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);z-index:1000;opacity:0;pointer-events:none;transition:opacity .2s}
+.lightbox[aria-hidden="false"]{opacity:1;pointer-events:auto}
+.lightbox img{max-width:92%;max-height:85%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.lb-close{position:absolute;right:28px;top:28px;background:transparent;border:none;color:#fff;font-size:22px;cursor:pointer}
+
+/* Contact */
+.contact-form{display:grid;gap:10px;max-width:680px;margin:0 auto}
+.contact-form label{display:flex;flex-direction:column;color:var(--muted)}
+.contact-form input,.contact-form textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted)}
+
+/* Terminal demo */
+.terminal{background:#020812;color:#7ff;padding:14px;border-radius:10px;min-height:120px;overflow:auto;border:1px solid rgba(0,240,255,0.06);font-family:monospace;line-height:1.4}
+.muted{color:rgba(255,255,255,0.6)}
+
+/* Matrix toggle button */
+.matrix-toggle{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:6px 8px;border-radius:8px;cursor:pointer}
+
+.form-actions{display:flex;gap:10px;align-items:center}
+.form-status{margin-top:8px;color:var(--accent)}
+
+/* Footer */
+.site-footer{padding:20px 0;color:rgba(255,255,255,0.6)}
+
+/* Responsive */
+@media(max-width:900px){
+    .hero-content{grid-template-columns:1fr}
+    .menu-btn{display:inline-block;background:transparent;border:none;color:var(--muted);font-size:22px;margin-left:auto}
+    .nav{position:fixed;right:18px;top:60px;background:rgba(0,0,0,0.45);padding:12px;border-radius:10px;flex-direction:column;display:none}
+    .nav.show{display:flex}
+}
+
+@media(prefers-color-scheme:light){
+    :root{--bg:#eef6fb;--muted:#012;--glass:rgba(0,10,20,0.03)}
+}
+
+/* Respect reduced motion: stop heavy animation loops */
+@media (prefers-reduced-motion: reduce) {
+    .hero-illustration.floating, .brand .glitch{animation: none !important}
+    .card:hover, .photo-wrap:hover .profile-photo{transform: none !important}
+    .badge.pulse{animation: none}
+}
+
+/* Micro entrance animation for subtle polish */
+.micro-reveal{opacity:0;transform:translateY(6px) scale(.998);transition:opacity 380ms ease, transform 420ms cubic-bezier(.2,.9,.2,1)}
+.micro-reveal.show{opacity:1;transform:none}
+
+/* make profile photo layout stable */
+.photo-wrap{width:240px;height:240px;flex:0 0 240px}
+
+/* Reveal animation: elements start subtle and animate in when `.reveal` is added */
+.hero, .glass-section, .card{opacity:0;transform:translateY(10px) scale(.997);transition:opacity 600ms ease, transform 600ms cubic-bezier(.2,.9,.2,1)}
+.reveal{opacity:1;transform:none}
+
+/* small screen adjustments for hero gradient pseudo-element (avoid overlaying nav) */
+@media(max-width:900px){
+    .hero::after{display:none}
+}
